@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: hotrod
+  namespace: monitoring
+  labels:
+    release: prometheus-stack
+spec:
+  namespaceSelector:
+    matchNames:
+      - hotrod
+  selector:
+    matchLabels:
+      app: hotrod
+  podMetricsEndpoints:
+    - port: http
+      path: /metrics
+      interval: 30s
+      scheme: http

@@ -1,0 +1,37 @@
+loki:
+  auth_enabled: false
+  persistence:
+    enabled: false
+  config:
+    table_manager:
+      retention_deletes_enabled: false
+      retention_period: 168h
+promtail:
+  enabled: true
+  serviceMonitor:
+    enabled: false
+  config:
+    lokiAddress: http://loki-stack.logging.svc.cluster.local:3100/loki/api/v1/push
+    snippets:
+      pipelineStages:
+        - docker: {}
+        - cri: {}
+        - match:
+            selector: '{namespace="hotrod"}'
+            stages:
+              - labels:
+                  source: hotrod
+        - match:
+            selector: '{namespace="observability"}'
+            stages:
+              - labels:
+                  source: jaeger
+  tolerations:
+    - operator: Exists
+  extraScrapeConfigs: []
+grafana:
+  enabled: false
+prometheus:
+  enabled: false
+test:
+  enabled: false

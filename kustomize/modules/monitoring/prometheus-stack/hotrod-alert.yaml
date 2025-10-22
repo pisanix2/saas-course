@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: hotrod-alerts
+  namespace: monitoring
+  labels:
+    release: prometheus-stack
+spec:
+  groups:
+    - name: hotrod.rules
+      rules:
+        - alert: HotrodDeploymentDown
+          expr: kube_deployment_status_replicas_available{namespace="hotrod",deployment="hotrod"} < 1
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: HotROD deployment sem réplicas disponíveis
+            description: A implantação hotrod no namespace hotrod está sem pods disponíveis há mais de 2 minutos.
