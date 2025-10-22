@@ -28,7 +28,7 @@ site/public/
 site/resources/
 site/.hugo_build.lock
 **/node_modules/
-
+**/charts/
 # goreleaser artifacts
 **/dist/
 /output/

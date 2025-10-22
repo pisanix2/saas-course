@@ -37,6 +37,13 @@ Instale e deixe disponíveis no `PATH`:
    kubectl get pods -n hotrod
    ```
 
+## Comandos úteis
+
+- Prometheus: `kubectl port-forward svc/prometheus-stack-prometheus 9090 -n monitoring --kubeconfig=saas-course.kubeconfig`
+- Grafana: `kubectl port-forward svc/prometheus-stack-grafana 3000:80 -n monitoring --kubeconfig=saas-course.kubeconfig`
+- Jaeger: `kubectl port-forward svc/jaeger 16686 -n observability --kubeconfig=saas-course.kubeconfig`
+- HotROD: `kubectl port-forward svc/hotrod 8080 -n hotrod --kubeconfig=saas-course.kubeconfig`
+
 ## Módulos principais
 
 | Caminho | Descrição resumida |
@@ -55,7 +62,7 @@ Instale e deixe disponíveis no `PATH`:
 
 ### Métricas
 - **Prometheus**: `kubectl port-forward svc/prometheus-stack-prometheus 9090 -n monitoring`
-- **Grafana**: `kubectl port-forward svc/prometheus-stack-grafana 3000 -n monitoring`  
+- **Grafana**: `kubectl port-forward svc/prometheus-stack-grafana 3000:80 -n monitoring`  
   Credenciais padrão: `admin` / `admin` (ajuste em `kustomize/modules/monitoring/prometheus-stack/kustomization.yaml`).
 - Exemplos de consultas:
   - Nós: `{__name__=~"node_.+"}`
