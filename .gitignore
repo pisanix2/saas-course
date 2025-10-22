@@ -33,3 +33,4 @@ site/.hugo_build.lock
 **/dist/
 /output/
 __old/
+saas-course.kubeconfig
